@@ -4,10 +4,10 @@ author: 'extport'
 
 inputs:
   project-path:
-    description: 'Directory containing the .xcodeproj. Omit to fall back to the checked-out repo''s extport.config.json.'
+    description: "Directory containing the .xcodeproj. Omit to fall back to the checked-out repo's extport.config.json."
     required: false
   team-id:
-    description: 'Apple Developer Team ID. Omit to fall back to the checked-out repo''s extport.config.json.'
+    description: "Apple Developer Team ID. Omit to fall back to the checked-out repo's extport.config.json."
     required: false
   issuer-id:
     description: 'App Store Connect API issuer id.'
@@ -35,15 +35,15 @@ inputs:
     required: false
     default: '12.0'
   debug:
-    description: 'Stream xcodebuild''s full raw output live instead of only dumping it on failure. Off by default because it''s verbose — turn on when a run looks stuck and you need to see what xcodebuild is actually doing.'
+    description: "Stream xcodebuild's full raw output live instead of only dumping it on failure. Off by default because it's verbose — turn on when a run looks stuck and you need to see what xcodebuild is actually doing."
     required: false
     default: 'false'
   cli-version:
     description: 'Pinned @extport/cli version to install and run.'
     required: false
-    default: '0.0.10'
+    default: '0.0.20'
   working-directory:
-    description: 'Directory to run in — set this in a monorepo where the WXT project (and its extport.config.json) isn''t at the repo root. GitHub Actions'' own working-directory step property has no effect on a `uses:` step like this one, which is why this exists as its own input.'
+    description: "Directory to run in — set this in a monorepo where the WXT project (and its extport.config.json) isn't at the repo root. GitHub Actions' own working-directory step property has no effect on a `uses:` step like this one, which is why this exists as its own input."
     required: false
     default: '.'
 

@@ -1,5 +1,7 @@
 # extport-dev/actions
 
+> This repository is a read-only mirror published automatically from [`rxliuli/extport/actions`](https://github.com/rxliuli/extport/tree/main/actions). Open issues and pull requests there.
+
 GitHub Actions for publishing browser extensions with [extport](https://dash.extport.dev). Both actions are thin wrappers around [`@extport/cli`](https://www.npmjs.com/package/@extport/cli) installed globally at run time — all the real logic lives in the CLI.
 
 In a monorepo where the WXT project isn't at the repo root, set `working-directory` on the action itself — GitHub's own `working-directory:` step property has no effect on a `uses:` step, only `run:` steps, so it can't be set on the line that calls these actions.
@@ -34,17 +36,17 @@ Uploads an artifact (or, for Safari, just registers a version already delivered 
     api-key: ${{ secrets.EXTPORT_API_KEY }}
 ```
 
-| Input | Required | Description |
-| --- | --- | --- |
-| `file` | no | Path to the zip to upload. In a WXT project, omit to infer `.output/{name}-{version}-{store}.zip` (always omit for `store: safari`) |
-| `extension` | no | Falls back to the repo's `extport.config.json` |
-| `version` | no | 1-4 dot-separated integers. Omit to infer it from the zip's manifest.json, or package.json for `store: safari` |
-| `store` | no | `chrome`, `firefox`, `edge`, or `safari`. With `file` set, omit for one universal zip to every configured store. With both `file` and `store` omitted, pushes every enabled store individually |
-| `source-zip` | no | Source zip for Firefox AMO review (`store: firefox` only) |
-| `api-key` | yes | Pass `secrets.EXTPORT_API_KEY` |
-| `api-url` | no | Defaults to `https://dash.extport.dev` |
-| `cli-version` | no | Pinned `@extport/cli` version this action tag currently runs |
-| `working-directory` | no | Defaults to `.` — set for a monorepo where the WXT project isn't at the repo root |
+| Input               | Required | Description                                                                                                                                                                                    |
+| ------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `file`              | no       | Path to the zip to upload. In a WXT project, omit to infer `.output/{name}-{version}-{store}.zip` (always omit for `store: safari`)                                                            |
+| `extension`         | no       | Falls back to the repo's `extport.config.json`                                                                                                                                                 |
+| `version`           | no       | 1-4 dot-separated integers. Omit to infer it from the zip's manifest.json, or package.json for `store: safari`                                                                                 |
+| `store`             | no       | `chrome`, `firefox`, `edge`, or `safari`. With `file` set, omit for one universal zip to every configured store. With both `file` and `store` omitted, pushes every enabled store individually |
+| `source-zip`        | no       | Source zip for Firefox AMO review (`store: firefox` only)                                                                                                                                      |
+| `api-key`           | yes      | Pass `secrets.EXTPORT_API_KEY`                                                                                                                                                                 |
+| `api-url`           | no       | Defaults to `https://dash.extport.dev`                                                                                                                                                         |
+| `cli-version`       | no       | Pinned `@extport/cli` version this action tag currently runs                                                                                                                                   |
+| `working-directory` | no       | Defaults to `.` — set for a monorepo where the WXT project isn't at the repo root                                                                                                              |
 
 ## `safari-build`
 
@@ -71,25 +73,25 @@ Builds, signs, and uploads a Safari extension to App Store Connect. Needs a macO
     certificate-password: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
 ```
 
-| Input | Required | Description |
-| --- | --- | --- |
-| `project-path` | no | Directory containing the `.xcodeproj`. Omit to fall back to the checked-out repo's `extport.config.json` |
-| `team-id` | no | Apple Developer Team ID. Omit to fall back to the checked-out repo's `extport.config.json` |
-| `issuer-id` | no | App Store Connect API issuer id. Omit to fall back to the checked-out repo's `extport.config.json` |
-| `key-id` | no | App Store Connect API key id. Omit to fall back to the checked-out repo's `extport.config.json` |
-| `key-base64` | no | Base64-encoded `.p8` key contents — never commit the raw file |
-| `certificate-base64` | **yes** | Base64-encoded `.p12` signing certificate contents — see "Signing certificate" below |
-| `certificate-password` | **yes** | Password the `.p12` was exported with |
-| `platform` | no | `macos` or `ios` — omit to build every platform the project ships |
-| `version` | no | Fails loudly if the built app's version doesn't match |
-| `macos-deployment-target` | no | Defaults to `12.0` |
-| `cli-version` | no | Pinned `@extport/cli` version this action tag currently runs |
-| `working-directory` | no | Defaults to `.` — set for a monorepo where the WXT project isn't at the repo root |
+| Input                     | Required | Description                                                                                              |
+| ------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
+| `project-path`            | no       | Directory containing the `.xcodeproj`. Omit to fall back to the checked-out repo's `extport.config.json` |
+| `team-id`                 | no       | Apple Developer Team ID. Omit to fall back to the checked-out repo's `extport.config.json`               |
+| `issuer-id`               | no       | App Store Connect API issuer id. Omit to fall back to the checked-out repo's `extport.config.json`       |
+| `key-id`                  | no       | App Store Connect API key id. Omit to fall back to the checked-out repo's `extport.config.json`          |
+| `key-base64`              | no       | Base64-encoded `.p8` key contents — never commit the raw file                                            |
+| `certificate-base64`      | **yes**  | Base64-encoded `.p12` signing certificate contents — see "Signing certificate" below                     |
+| `certificate-password`    | **yes**  | Password the `.p12` was exported with                                                                    |
+| `platform`                | no       | `macos` or `ios` — omit to build every platform the project ships                                        |
+| `version`                 | no       | Fails loudly if the built app's version doesn't match                                                    |
+| `macos-deployment-target` | no       | Defaults to `12.0`                                                                                       |
+| `cli-version`             | no       | Pinned `@extport/cli` version this action tag currently runs                                             |
+| `working-directory`       | no       | Defaults to `.` — set for a monorepo where the WXT project isn't at the repo root                        |
 
 ### Signing certificate
 
 `certificate-base64`/`certificate-password` are required, on purpose, with no silent fallback. Cloud signing
-(`CODE_SIGN_STYLE=Automatic` + `-allowProvisioningUpdates`) resolves a signing identity from the runner's *local*
+(`CODE_SIGN_STYLE=Automatic` + `-allowProvisioningUpdates`) resolves a signing identity from the runner's _local_
 keychain — which starts empty on every GitHub-hosted macOS runner. Without a certificate already sitting there, it
 asks Apple to mint a brand new certificate each run. That certificate's private key is destroyed with the runner at
 the end of the job, so it's permanently unusable from that point on: every run without this input burns one
